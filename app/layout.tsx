@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
+import { sitePath } from "./site-path";
 
 const title = "得到 GetX 自习室｜此刻开始";
 const description = "得到 GetX，全国卓越连锁自习室品牌，为备考、阅读与深度工作提供安静舒适的专注空间。";
@@ -10,14 +11,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
-  const socialImage = new URL("/og.png", origin).toString();
+  const socialImage = new URL(sitePath("/og.png"), origin).toString();
 
   return {
     title,
     description,
     icons: {
-      icon: "/getx-logo.png",
-      shortcut: "/getx-logo.png",
+      icon: sitePath("/getx-logo.png"),
+      shortcut: sitePath("/getx-logo.png"),
     },
     openGraph: {
       title,
