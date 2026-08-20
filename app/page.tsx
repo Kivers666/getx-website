@@ -3,80 +3,87 @@
 import { useEffect, useRef, useState } from "react";
 import LocationMegaMenu from "./components/LocationMegaMenu";
 import SiteFooter from "./components/SiteFooter";
+import { newsItems } from "./news-data";
 import { sitePath } from "./site-path";
 
 const slides = [
   {
-    eyebrow: "全国卓越连锁自习室品牌",
-    title: (
-      <>
-        给自己一个，
-        <br />
-        专注的<span>位置</span>
-      </>
-    ),
-    description:
-      "得到 GetX 自习室，为备考、阅读与深度工作的人，提供安静、明亮、舒适的专注空间。",
-    action: "寻找附近门店",
-    note: "让每一次坐下，都更接近自己的目标",
-    theme: "manifesto",
+    image: sitePath("/home-hero-1.jpg"),
+    label: "学习与工作，本可以更舒适。",
+    description: "在 GetX SPACE，舒适的环境让你放松身心，自在投入。",
   },
   {
-    eyebrow: "不同专注，适合不同座位",
-    title: (
-      <>
-        选一张桌，
-        <br />
-        <span>此刻开始</span>
-      </>
-    ),
-    description:
-      "从开阔明亮的观景位，到更具包裹感的私密座位，按你的学习习惯选择适合的空间。",
-    action: "查看自习空间",
-    note: "页面展示得到 GetX 真实门店环境",
-    theme: "space",
+    image: sitePath("/home-hero-2.jpg"),
+    label: "极佳的环境，让专注自然发生。",
+    description: "GetX 舒适的环境，让你更专注，效率自然提升。",
   },
   {
-    eyebrow: "把目标交给一个更好的环境",
-    title: (
-      <>
-        学习状态，
-        <br />
-        从进门<span>开始</span>
-      </>
-    ),
-    description:
-      "清爽的空间、清晰的座位分区与克制的环境设计，让你少一点分心，多一点完成。",
-    action: "了解预约方式",
-    note: "预约 · 到店 · 入座 · 专注",
-    theme: "rhythm",
+    image: sitePath("/home-hero-3.jpg"),
+    label: "关于体验，我们从不妥协。",
+    description: "从选址、设计到服务，每一个细节都反复打磨，只为给你最好的体验。",
   },
 ] as const;
 
-const features = [
+const productModules = [
   {
-    index: "01",
-    label: "沉浸自习区",
-    title: "减少打扰，专心进入状态",
-    copy: "分隔式座位保留个人边界，适合备考、刷题和长时间专注。",
-    visual: "focus",
-    image: sitePath("/getx-space-focus.jpg"),
+    title: "专注空间",
+    description: "安静舒适的学习环境，让专注与思考自然发生。",
+    images: [
+      sitePath("/getx-space-focus.jpg"),
+      sitePath("/getx-space-window.jpg"),
+      sitePath("/getx-space-private.jpg"),
+    ],
+    features: [
+      { symbol: "⌑", name: "人体工学座椅" },
+      { symbol: "☼", name: "护眼灯光" },
+      { symbol: "◌", name: "安静氛围" },
+      { symbol: "↯", name: "便捷充电" },
+    ],
   },
   {
-    index: "02",
-    label: "观景自习区",
-    title: "自然采光，让学习更舒展",
-    copy: "临窗座位带来开阔视野，适合阅读、轻办公与日常学习。",
-    visual: "window",
-    image: sitePath("/getx-space-window.jpg"),
+    title: "独立空间",
+    description: "更具私密感的独立区域，满足学习、会议与面试等多种需求。",
+    images: [
+      sitePath("/getx-space-private.jpg"),
+      sitePath("/getx-space-focus.jpg"),
+      sitePath("/getx-space-window.jpg"),
+    ],
+    features: [
+      { symbol: "▣", name: "独立隔间" },
+      { symbol: "◐", name: "私密安静" },
+      { symbol: "◷", name: "长时专注" },
+      { symbol: "✓", name: "灵活预约" },
+    ],
   },
   {
-    index: "03",
-    label: "私密自习区",
-    title: "需要安静时，多一点独立",
-    copy: "更具包裹感的座位与帘体分隔，为持续专注提供一方安静空间。",
-    visual: "private",
-    image: sitePath("/getx-space-private.jpg"),
+    title: "公共空间",
+    description: "茶水、咖啡、简餐与休息区域，让学习间隙也能轻松补充能量。",
+    images: [
+      sitePath("/getx-space-window.jpg"),
+      sitePath("/about-shared-space-v2.png"),
+      sitePath("/getx-space-focus.jpg"),
+    ],
+    features: [
+      { symbol: "♨", name: "茶水咖啡" },
+      { symbol: "◎", name: "交流休息" },
+      { symbol: "☀︎", name: "自然采光" },
+      { symbol: "⌑", name: "舒适座席" },
+    ],
+  },
+  {
+    title: "空间设施",
+    description: "从桌椅、灯光到空气净化与充电设备，为高效学习提供完整支持。",
+    images: [
+      sitePath("/home-products-clean.png"),
+      sitePath("/getx-space-focus.jpg"),
+      sitePath("/getx-space-private.jpg"),
+    ],
+    features: [
+      { symbol: "⌑", name: "学习桌椅" },
+      { symbol: "≋", name: "空气净化" },
+      { symbol: "◉", name: "分区照明" },
+      { symbol: "＋", name: "基础设施" },
+    ],
   },
 ] as const;
 
@@ -93,13 +100,89 @@ const aboutItems = [
   { label: "联系 GetX", href: sitePath("/about#contact") },
 ] as const;
 const partnerItems = ["GetX合伙人", "加入GetX"] as const;
+
+function ProductModuleCard({
+  product,
+  featured = false,
+}: {
+  product: (typeof productModules)[number];
+  featured?: boolean;
+}) {
+  const [imageActive, setImageActive] = useState(0);
+  const imageTouchStart = useRef<number | null>(null);
+  const goToImage = (nextIndex: number) => setImageActive((nextIndex + product.images.length) % product.images.length);
+
+  return (
+    <article className={`product-module-card ${featured ? "is-featured" : ""}`}>
+      <div className="product-module-copy">
+        <h3>{product.title}</h3>
+        <p>{product.description}</p>
+        <ul>
+          {product.features.map((feature) => (
+            <li key={feature.name}>
+              <span className="product-feature-symbol" aria-hidden="true">{feature.symbol}</span>
+              <strong>{feature.name}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div
+        className="product-module-media"
+        aria-roledescription="轮播图"
+        aria-label={`${product.title}图片`}
+        onTouchStart={(event) => { imageTouchStart.current = event.changedTouches[0]?.clientX ?? null; }}
+        onTouchEnd={(event) => {
+          const start = imageTouchStart.current;
+          const end = event.changedTouches[0]?.clientX;
+          if (start !== null && end !== undefined && Math.abs(start - end) > 36) {
+            goToImage(imageActive + (start > end ? 1 : -1));
+          }
+          imageTouchStart.current = null;
+        }}
+      >
+        <div className="product-module-image-track" style={{ transform: `translateX(-${imageActive * 100}%)` }}>
+          {product.images.map((image, imageIndex) => (
+            <img
+              src={image}
+              alt={`${product.title}图片 ${imageIndex + 1}`}
+              loading="lazy"
+              decoding="async"
+              aria-hidden={imageActive !== imageIndex}
+              key={`${product.title}-${image}`}
+            />
+          ))}
+        </div>
+        <div className="product-module-controls">
+          <button type="button" onClick={() => goToImage(imageActive - 1)} aria-label={`${product.title}上一张图片`}>←</button>
+          <div role="tablist" aria-label={`${product.title}图片选择`}>
+            {product.images.map((image, imageIndex) => (
+              <button
+                type="button"
+                role="tab"
+                aria-label={`第 ${imageIndex + 1} 张`}
+                aria-selected={imageActive === imageIndex}
+                className={imageActive === imageIndex ? "is-active" : ""}
+                onClick={() => goToImage(imageIndex)}
+                key={`${image}-dot`}
+              />
+            ))}
+          </div>
+          <button type="button" onClick={() => goToImage(imageActive + 1)} aria-label={`${product.title}下一张图片`}>→</button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   const [active, setActive] = useState(0);
+  const [newsActive, setNewsActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
   const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
   const touchStart = useRef<number | null>(null);
+  const newsRail = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (paused) return;
@@ -124,6 +207,15 @@ export default function Home() {
 
   const goTo = (index: number) => {
     setActive((index + slides.length) % slides.length);
+  };
+
+  const goToNews = (index: number) => {
+    const pageCount = Math.max(1, newsItems.length - 2);
+    const next = (index + pageCount) % pageCount;
+    setNewsActive(next);
+    const rail = newsRail.current;
+    const card = rail?.children[next] as HTMLElement | undefined;
+    if (rail && card) rail.scrollTo({ left: card.offsetLeft - rail.offsetLeft, behavior: "smooth" });
   };
 
   const closeMobileMenu = () => {
@@ -327,47 +419,18 @@ export default function Home() {
         <div className="slides-track" style={{ transform: `translateX(-${active * 100}%)` }}>
           {slides.map((slide, index) => (
             <article
-              className={`hero-slide hero-${slide.theme}`}
-              key={slide.theme}
+              className="hero-slide hero-image-slide"
+              key={slide.image}
               aria-hidden={active !== index}
             >
-              <div className="hero-content">
-                <div className="hero-copy">
-                  <p className="eyebrow"><i />{slide.eyebrow}</p>
-                  <h1>{slide.title}</h1>
-                  <p className="hero-description">{slide.description}</p>
-                  <div className="hero-actions">
-                    <a className="primary-button" href="#spaces" tabIndex={active === index ? 0 : -1}>
-                      {slide.action}<b aria-hidden="true">↗</b>
-                    </a>
-                    <span>{slide.note}</span>
-                  </div>
+              <div className="hero-banner-frame">
+                <div className="hero-artwork">
+                  <img src={slide.image} alt={slide.label} />
                 </div>
-
-                {slide.theme === "manifesto" && (
-                  <div className="manifesto-art" aria-hidden="true">
-                    <div className="orbit orbit-one" />
-                    <div className="orbit orbit-two" />
-                    <div className="x-mark">X</div>
-                    <div className="art-caption">FOCUS STARTS<br />RIGHT HERE</div>
-                  </div>
-                )}
-
-                {slide.theme === "space" && (
-                  <div className="space-art" aria-hidden="true">
-                    <img src={sitePath("/getx-space-window.jpg")} alt="" />
-                    <div className="space-tag">观景自习区</div>
-                    <div className="seat-badge"><b>V2</b><span>属于你的座位</span></div>
-                  </div>
-                )}
-
-                {slide.theme === "rhythm" && (
-                  <div className="rhythm-art" aria-hidden="true">
-                    <div className="focus-frame"><img src={sitePath("/getx-space-focus.jpg")} alt="" /></div>
-                    <div className="focus-time"><b>04:00</b><span>一段属于你的专注时间</span></div>
-                    <div className="focus-note">少一点分心<br />多一点完成</div>
-                  </div>
-                )}
+                <div className="mobile-hero-copy">
+                  <h1>{slide.label}</h1>
+                  <p>{slide.description}</p>
+                </div>
               </div>
             </article>
           ))}
@@ -380,11 +443,11 @@ export default function Home() {
               <button
                 type="button"
                 role="tab"
-                aria-label={`第 ${index + 1} 张：${slide.eyebrow}`}
+                aria-label={`第 ${index + 1} 张：${slide.label}`}
                 aria-selected={active === index}
                 className={active === index ? "is-active" : ""}
                 onClick={() => goTo(index)}
-                key={slide.theme}
+                key={slide.image}
               ><span /></button>
             ))}
           </div>
@@ -392,69 +455,85 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="statement" aria-label="品牌理念">
-        <p>得到 GetX · 全国卓越连锁自习室品牌</p>
-        <h2>真正的改变，<br />往往从<span>坐下来</span>开始。</h2>
+      <section className="brand-story" aria-label="GetX 品牌故事">
+        <header className="homepage-section-heading">
+          <h2>关于 GetX</h2>
+          <p>About GetX</p>
+        </header>
+        <div className="brand-story-frame">
+          <img
+            src={sitePath("/home-brand-story-v4.png")}
+            alt="GetX 品牌故事：2025 年诞生于中国山东省，打造城市中的第三空间"
+            width={1822}
+            height={863}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <a className="module-view-all" href={sitePath("/about")}>查看全部</a>
       </section>
 
-      <section className="products" id="spaces">
-        <div className="section-heading">
-          <p className="section-kicker">EXPLORE THE SPACE</p>
-          <h2>找到适合你的<br />专注位置</h2>
-          <p>无论是备考、阅读还是深度工作，总有一张桌子适合你当下的状态。</p>
-        </div>
-
-        <div className="feature-grid">
-          {features.map((feature) => (
-            <article className="feature-card" key={feature.index}>
-              <div className={`feature-visual visual-${feature.visual}`}>
-                <span className="feature-index">{feature.index}</span>
-                <img src={feature.image} alt={`${feature.label}实景`} />
-                <span className="space-label">得到 GetX · {feature.label}</span>
-              </div>
-              <div className="feature-copy">
-                <p>{feature.label}</p>
-                <h3>{feature.title}</h3>
-                <span>{feature.copy}</span>
-                <a href="#reservation">了解更多 <b aria-hidden="true">→</b></a>
-              </div>
-            </article>
+      <section className="homepage-image-module product-overview" id="spaces" aria-label="GetX 产品介绍">
+        <header className="homepage-section-heading">
+          <h2>产品</h2>
+          <p>PRODUCTS</p>
+        </header>
+        <div className="product-module-grid">
+          {productModules.map((product, index) => (
+            <ProductModuleCard product={product} featured={index === 0} key={product.title} />
           ))}
         </div>
+        <a className="module-view-all" href={sitePath("/products/spaces")}>查看全部</a>
       </section>
 
-      <section className="membership" id="reservation">
-        <div className="membership-copy">
-          <p className="section-kicker">RESERVE A SEAT</p>
-          <h2>选好门店，<br />预约你的座位</h2>
-          <p>从查看附近门店，到选择适合的座位与时段，一次完成。到店后，直接进入自己的专注时间。</p>
-          <a className="text-link" href="#about">查看门店与会员服务 <span>→</span></a>
-        </div>
-        <div className="device-scene" aria-hidden="true">
-          <div className="halo" />
-          <div className="laptop">
-            <div className="laptop-screen">
-              <img src={sitePath("/getx-logo.png")} alt="" />
-              <p>今天，在哪里专注？</p>
-              <div className="search-line"><span>搜索城市或附近门店</span><b>↗</b></div>
+      <section className="homepage-image-module latest-news" id="news" aria-label="GetX 最新资讯">
+        <header className="homepage-section-heading">
+          <h2>最新资讯</h2>
+          <p>LATEST NEWS</p>
+        </header>
+        <div className="functional-carousel news-carousel">
+          <div
+            className="news-carousel-rail"
+            ref={newsRail}
+            onScroll={() => {
+              const rail = newsRail.current;
+              const first = rail?.firstElementChild as HTMLElement | null;
+              if (rail && first) setNewsActive(Math.min(newsItems.length - 3, Math.round(rail.scrollLeft / (first.offsetWidth + 20))));
+            }}
+          >
+            {newsItems.map((news) => (
+              <a className="news-carousel-card" href={sitePath(`/news/${news.slug}`)} key={news.slug} aria-label={`阅读资讯：${news.title}`}>
+                <div className="news-card-image">
+                  <img src={news.image} alt="" loading="lazy" decoding="async" />
+                  <span>{news.index}</span>
+                </div>
+                <div className="news-card-copy">
+                  <p>{news.eyebrow}</p>
+                  <h3>{news.title}</h3>
+                  <span>查看详情 →</span>
+                </div>
+              </a>
+            ))}
+          </div>
+          <div className="module-carousel-controls" aria-label="资讯轮播控制">
+            <button type="button" onClick={() => goToNews(newsActive - 1)} aria-label="上一条资讯">←</button>
+            <div className="module-carousel-dots" role="tablist" aria-label="选择资讯">
+              {Array.from({ length: Math.max(1, newsItems.length - 2) }, (_, index) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={newsActive === index}
+                  aria-label={`第 ${index + 1} 组资讯`}
+                  className={newsActive === index ? "is-active" : ""}
+                  onClick={() => goToNews(index)}
+                  key={`news-page-${index}`}
+                />
+              ))}
             </div>
-            <div className="laptop-base" />
-          </div>
-          <div className="phone">
-            <span className="phone-pill" />
-            <small>09:41</small>
-            <p>今日预约 · B12</p>
-            <strong>沉浸自习区<br />18:30—22:30</strong>
-            <div className="phone-progress"><i /></div>
-            <button type="button">GO</button>
+            <button type="button" onClick={() => goToNews(newsActive + 1)} aria-label="下一条资讯">→</button>
           </div>
         </div>
-      </section>
-
-      <section className="closing" id="about">
-        <p>全国卓越连锁自习室品牌</p>
-        <h2>得到 GetX<br />此刻开始</h2>
-        <a className="primary-button" href="#top">回到开始 <b aria-hidden="true">↑</b></a>
+        <a className="module-view-all" href={sitePath("/news")}>查看全部</a>
       </section>
 
       <SiteFooter />

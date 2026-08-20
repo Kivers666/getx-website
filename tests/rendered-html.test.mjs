@@ -30,9 +30,30 @@ test("server-renders the GetX homepage model", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>得到 GetX 自习室｜此刻开始<\/title>/i);
-  assert.match(html, /给自己一个/);
-  assert.match(html, /找到适合你的/);
-  assert.match(html, /预约你的座位/);
+  assert.match(html, /学习与工作，本可以更舒适/);
+  assert.match(html, /极佳的环境，让专注自然发生/);
+  assert.match(html, /关于体验，我们从不妥协/);
+  assert.match(html, /home-hero-1\.jpg/);
+  assert.match(html, /home-hero-2\.jpg/);
+  assert.match(html, /home-hero-3\.jpg/);
+  assert.match(html, /home-brand-story-v2\.png/);
+  assert.match(html, /GetX 品牌故事/);
+  assert.match(html, /About GetX/);
+  assert.doesNotMatch(html, /hero-primary-action/);
+  assert.doesNotMatch(html, /mobile-hero-action/);
+  assert.match(html, /GetX 产品介绍/);
+  assert.match(html, /GetX 最新资讯/);
+  assert.match(html, /product-module-grid/);
+  assert.match(html, /news-carousel/);
+  assert.match(html, /专注空间/);
+  assert.match(html, /独立空间/);
+  assert.match(html, /公共空间/);
+  assert.match(html, /空间设施/);
+  assert.match(html, /GetX 一周年庆典圆满落幕/);
+  assert.equal((html.match(/class="module-view-all/g) ?? []).length, 3);
+  assert.match(html, /href="\/about"[^>]*>查看全部/);
+  assert.match(html, /href="\/products\/spaces"[^>]*>查看全部/);
+  assert.match(html, /href="\/news"[^>]*>查看全部/);
   assert.match(html, /空间位置/);
   assert.match(html, /AI规划KonwX/);
   assert.match(html, /GetX合伙人/);
@@ -46,6 +67,30 @@ test("server-renders the GetX homepage model", async () => {
   assert.match(html, /aria-roledescription="轮播图"/);
   assert.doesNotMatch(html, /听书|课程|电子书/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape/);
+});
+
+test("server-renders the GetX latest news page", async () => {
+  const response = await render("/news");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /<title>最新资讯｜得到 GetX<\/title>/i);
+  assert.match(html, /GetX 一周年庆典圆满落幕/);
+  assert.match(html, /GetX 会员体系全新升级上线/);
+  assert.match(html, /GetX 济南印象城店盛大开业/);
+  assert.match(html, /GetX 全国 9 城 25\+ 门店稳步发展中/);
+  assert.match(html, /GetX 小程序正式上线/);
+  assert.match(html, /href="\/news\/getx-first-anniversary"/);
+});
+
+test("server-renders an individual GetX news article", async () => {
+  const response = await render("/news/getx-first-anniversary");
+  assert.equal(response.status, 200);
+
+  const html = await response.text();
+  assert.match(html, /<title>GetX 一周年庆典圆满落幕｜得到 GetX<\/title>/i);
+  assert.match(html, /从第一家空间投入使用/);
+  assert.match(html, /返回资讯列表/);
 });
 
 test("server-renders the About GetX secondary page", async () => {
