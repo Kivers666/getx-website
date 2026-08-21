@@ -1,6 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import {
+  AirVent,
+  Armchair,
+  GlassWater,
+  LampDesk,
+  Microwave,
+  MoveVertical,
+  Printer,
+  Table2,
+  Wind,
+} from "lucide-react";
 import LocationMegaMenu from "./components/LocationMegaMenu";
 import SiteFooter from "./components/SiteFooter";
 import { newsItems } from "./news-data";
@@ -27,62 +38,65 @@ const slides = [
 const productModules = [
   {
     title: "专注空间",
-    description: "安静舒适的学习环境，让专注与思考自然发生。",
+    description: "以舒适桌椅、科学光线与清新空气，建立安静稳定的专注环境。",
     images: [
-      sitePath("/getx-space-focus.jpg"),
-      sitePath("/getx-space-window.jpg"),
-      sitePath("/getx-space-private.jpg"),
+      { src: sitePath("/product-focus-space.png"), label: "", position: "center" },
+      { src: sitePath("/getx-space-focus.jpg"), label: "", position: "center" },
+      { src: sitePath("/getx-space-window.jpg"), label: "", position: "center" },
     ],
     features: [
-      { symbol: "⌑", name: "人体工学座椅" },
-      { symbol: "☼", name: "护眼灯光" },
-      { symbol: "◌", name: "安静氛围" },
-      { symbol: "↯", name: "便捷充电" },
+      { icon: Armchair, name: "西昊人体工学椅" },
+      { icon: Table2, name: "环保级宽大桌子" },
+      { icon: LampDesk, name: "超国标无极调节台灯" },
+      { icon: Wind, name: "戴森空气净化器" },
     ],
   },
   {
     title: "独立空间",
-    description: "更具私密感的独立区域，满足学习、会议与面试等多种需求。",
+    description: "真正封闭的单人空间，兼顾长时学习、会议与面试等需求。",
     images: [
-      sitePath("/getx-space-private.jpg"),
-      sitePath("/getx-space-focus.jpg"),
-      sitePath("/getx-space-window.jpg"),
+      { src: sitePath("/product-private-room-v2.png"), label: "", position: "center" },
+      { src: sitePath("/product-private-room-v3.png"), label: "", position: "center" },
+      { src: sitePath("/product-private-room-v4.png"), label: "", position: "center" },
     ],
     features: [
-      { symbol: "▣", name: "独立隔间" },
-      { symbol: "◐", name: "私密安静" },
-      { symbol: "◷", name: "长时专注" },
-      { symbol: "✓", name: "灵活预约" },
+      { icon: Armchair, name: "西昊人体工学椅" },
+      { icon: MoveVertical, name: "电动升降桌" },
+      { icon: LampDesk, name: "超国标无极调节台灯" },
+      { icon: AirVent, name: "新风温控系统" },
     ],
   },
   {
     title: "公共空间",
-    description: "茶水、咖啡、简餐与休息区域，让学习间隙也能轻松补充能量。",
+    description: "打印、饮水、简餐与休息功能齐备，让学习间隙轻松补充能量。",
     images: [
-      sitePath("/getx-space-window.jpg"),
-      sitePath("/about-shared-space-v2.png"),
-      sitePath("/getx-space-focus.jpg"),
+      { src: sitePath("/product-public-space-v2.png"), label: "", position: "center" },
+      { src: sitePath("/product-public-space-v3.png"), label: "", position: "center" },
+      { src: sitePath("/product-public-space-v4.png"), label: "", position: "center" },
     ],
     features: [
-      { symbol: "♨", name: "茶水咖啡" },
-      { symbol: "◎", name: "交流休息" },
-      { symbol: "☀︎", name: "自然采光" },
-      { symbol: "⌑", name: "舒适座席" },
+      { icon: Printer, name: "惠普打印机" },
+      { icon: Microwave, name: "美的冰箱微波炉" },
+      { icon: GlassWater, name: "品牌饮水机" },
+      { icon: Table2, name: "宽大舒适就餐桌" },
     ],
   },
   {
-    title: "空间设施",
-    description: "从桌椅、灯光到空气净化与充电设备，为高效学习提供完整支持。",
+    title: "空间设备",
+    description: "逐件了解 GetX 空间内的核心设备配置。",
     images: [
-      sitePath("/home-products-clean.png"),
-      sitePath("/getx-space-focus.jpg"),
-      sitePath("/getx-space-private.jpg"),
+      { src: sitePath("/product-equipment-chair.png"), label: "西昊人体工学椅", position: "72% center" },
+      { src: sitePath("/product-equipment-purifier.png"), label: "戴森空气净化器", position: "72% center" },
+      { src: sitePath("/product-equipment-printer.png"), label: "惠普打印机", position: "60% center" },
+      { src: sitePath("/product-equipment-standing-desk.png"), label: "电动升降桌", position: "50% center" },
+      { src: sitePath("/product-equipment-lamp.png"), label: "超国标无极调节台灯", position: "42% center" },
     ],
     features: [
-      { symbol: "⌑", name: "学习桌椅" },
-      { symbol: "≋", name: "空气净化" },
-      { symbol: "◉", name: "分区照明" },
-      { symbol: "＋", name: "基础设施" },
+      { icon: Armchair, name: "西昊人体工学椅" },
+      { icon: Wind, name: "戴森空气净化器" },
+      { icon: Printer, name: "惠普打印机" },
+      { icon: MoveVertical, name: "电动升降桌" },
+      { icon: LampDesk, name: "超国标无极调节台灯" },
     ],
   },
 ] as const;
@@ -113,17 +127,22 @@ function ProductModuleCard({
   const goToImage = (nextIndex: number) => setImageActive((nextIndex + product.images.length) % product.images.length);
 
   return (
-    <article className={`product-module-card ${featured ? "is-featured" : ""}`}>
+    <article className={`product-module-card ${featured ? "is-featured" : ""} ${product.title === "空间设备" ? "is-equipment" : ""}`}>
       <div className="product-module-copy">
         <h3>{product.title}</h3>
         <p>{product.description}</p>
         <ul>
-          {product.features.map((feature) => (
-            <li key={feature.name}>
-              <span className="product-feature-symbol" aria-hidden="true">{feature.symbol}</span>
-              <strong>{feature.name}</strong>
-            </li>
-          ))}
+          {product.features.map((feature) => {
+            const FeatureIcon = feature.icon;
+            return (
+              <li key={feature.name}>
+                <span className="product-feature-symbol" aria-hidden="true">
+                  <FeatureIcon size={22} strokeWidth={1.55} />
+                </span>
+                <strong>{feature.name}</strong>
+              </li>
+            );
+          })}
         </ul>
       </div>
       <div
@@ -142,14 +161,17 @@ function ProductModuleCard({
       >
         <div className="product-module-image-track" style={{ transform: `translateX(-${imageActive * 100}%)` }}>
           {product.images.map((image, imageIndex) => (
-            <img
-              src={image}
-              alt={`${product.title}图片 ${imageIndex + 1}`}
-              loading="lazy"
-              decoding="async"
-              aria-hidden={imageActive !== imageIndex}
-              key={`${product.title}-${image}`}
-            />
+            <figure key={`${product.title}-${image.src}-${imageIndex}`}>
+              <img
+                src={image.src}
+                alt={image.label || `${product.title}空间图片 ${imageIndex + 1}`}
+                loading="lazy"
+                decoding="async"
+                aria-hidden={imageActive !== imageIndex}
+                style={{ objectPosition: image.position }}
+              />
+              {image.label ? <figcaption>{image.label}</figcaption> : null}
+            </figure>
           ))}
         </div>
         <div className="product-module-controls">
@@ -163,7 +185,7 @@ function ProductModuleCard({
                 aria-selected={imageActive === imageIndex}
                 className={imageActive === imageIndex ? "is-active" : ""}
                 onClick={() => goToImage(imageIndex)}
-                key={`${image}-dot`}
+                key={`${image.src}-${imageIndex}-dot`}
               />
             ))}
           </div>
@@ -461,14 +483,30 @@ export default function Home() {
           <p>About GetX</p>
         </header>
         <div className="brand-story-frame">
-          <img
-            src={sitePath("/home-brand-story-v4.png")}
-            alt="GetX 品牌故事：2025 年诞生于中国山东省，打造城市中的第三空间"
-            width={1822}
-            height={863}
-            loading="eager"
-            decoding="async"
-          />
+          <div className="brand-story-copy">
+            <div className="brand-story-title">
+              <h3>品牌故事</h3>
+              <span aria-hidden="true" />
+              <p>GetX Story</p>
+            </div>
+            <div className="brand-story-text">
+              <p>2025 年，GetX 诞生于中国山东省。</p>
+              <p>GetX 怀揣着对于极致空间体验与设计美学的梦想，打造城市中的第三空间。</p>
+              <p>愿每位用户在 GetX 有所得、有所获，最终成长为理想中的自己。</p>
+              <p>得到，此刻开始</p>
+              <strong>Start now. Get more.</strong>
+            </div>
+          </div>
+          <div className="brand-story-visual" aria-hidden="true">
+            <img
+              src={sitePath("/home-brand-mark-generated.png")}
+              alt=""
+              width={1254}
+              height={1254}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
         </div>
         <a className="module-view-all" href={sitePath("/about")}>查看全部</a>
       </section>
@@ -479,8 +517,8 @@ export default function Home() {
           <p>PRODUCTS</p>
         </header>
         <div className="product-module-grid">
-          {productModules.map((product, index) => (
-            <ProductModuleCard product={product} featured={index === 0} key={product.title} />
+          {productModules.map((product) => (
+            <ProductModuleCard product={product} key={product.title} />
           ))}
         </div>
         <a className="module-view-all" href={sitePath("/products/spaces")}>查看全部</a>
