@@ -12,37 +12,37 @@ const footerGroups = [
   {
     title: "门店与空间",
     links: [
-      { label: "查找附近门店", href: sitePath("/#reservation") },
-      { label: "空间环境", href: sitePath("/#spaces") },
-      { label: "座位类型", href: sitePath("/#spaces") },
-      { label: "到店指引", href: sitePath("/#reservation") },
+      { label: "空间位置", href: sitePath("/#locations") },
+      { label: "空间系列", href: sitePath("/products/spaces") },
+      { label: "空间设备", href: sitePath("/products/equipment") },
+      { label: "资讯中心", href: sitePath("/news") },
     ],
   },
   {
     title: "会员与服务",
     links: [
-      { label: "会员方案", href: sitePath("/#reservation") },
-      { label: "座位预约", href: sitePath("/#reservation") },
-      { label: "团购验券", href: sitePath("/#reservation") },
-      { label: "常见问题", href: sitePath("/#reservation") },
+      { label: "GetX 会员", href: sitePath("/explore/membership") },
+      { label: "会员制度", href: sitePath("/explore/membership-system") },
+      { label: "会员权益", href: sitePath("/explore/membership-benefits") },
+      { label: "会员商城", href: sitePath("/explore/membership-store") },
     ],
   },
   {
     title: "产品",
     links: [
-      { label: "空间产品", href: sitePath("/products/spaces") },
-      { label: "设备产品", href: sitePath("/products/equipment") },
-      { label: "AI规划 KonwX", href: sitePath("/#spaces") },
-      { label: "增值服务", href: sitePath("/#spaces") },
+      { label: "产品说明", href: sitePath("/explore/product-overview") },
+      { label: "空间系列", href: sitePath("/products/spaces") },
+      { label: "GetX AI", href: sitePath("/explore/getx-ai") },
+      { label: "GetX 活动", href: sitePath("/explore/getx-events") },
     ],
   },
   {
     title: "品牌与合作",
     links: [
       { label: "关于 GetX", href: sitePath("/about") },
-      { label: "GetX 合伙人", href: sitePath("/#about") },
-      { label: "加入 GetX", href: sitePath("/#about") },
-      { label: "联系我们", href: sitePath("/about#contact") },
+      { label: "加入团队", href: sitePath("/join/team") },
+      { label: "开一家 GetX", href: sitePath("/join/open-a-getx") },
+      { label: "GetX 资讯", href: sitePath("/news") },
     ],
   },
 ] as const;

@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
-import { newsItems } from "../../news-data";
+import { formatNewsDate, getNewsCategoryLabel, newsItems } from "../../news-data";
 import { sitePath } from "../../site-path";
 
 type NewsDetailProps = { params: Promise<{ slug: string }> };
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: NewsDetailProps): Promise<Met
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const image = new URL(item.image, `${protocol}://${host}`).toString();
-  const title = `${item.title}｜得到 GetX`;
+  const title = `${item.sample ? "示例｜" : ""}${item.title}｜得到 GetX`;
 
   return {
     title,
@@ -35,18 +35,19 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
   const { slug } = await params;
   const item = newsItems.find((news) => news.slug === slug);
   if (!item) notFound();
+  const category = getNewsCategoryLabel(item.category);
 
   return (
     <main className="news-detail-page">
-      <SiteHeader />
+      <SiteHeader current="news" />
 
       <article className="news-detail-article">
         <nav className="news-detail-breadcrumb" aria-label="面包屑导航">
-          <a href={sitePath("/")}>首页</a><span>›</span><a href={sitePath("/news")}>最新资讯</a><span>›</span><b>{item.category}</b>
+          <a href={sitePath("/")}>首页</a><span>›</span><a href={sitePath("/news")}>GetX 资讯</a><span>›</span><b>{category}</b>
         </nav>
 
         <header className="news-detail-heading">
-          <p>{item.category} · {item.publishedAt}</p>
+          <p>{category}{item.sample && " · 示例"} · <time dateTime={item.publishedAt}>{formatNewsDate(item.publishedAt)}</time></p>
           <h1>{item.title}</h1>
           <span>{item.summary}</span>
         </header>
@@ -56,10 +57,9 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
         </figure>
 
         <div className="news-detail-body">
-          <aside><span>GETX NEWS</span><b>{item.index}</b></aside>
           <div>
             {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <p className="news-detail-note">本文为官网原型阶段的示例资讯，正式发布日期、门店数据与服务内容以后续实际公告为准。</p>
+            {item.sample && <p className="news-detail-note">本文为页面预览示例。实际活动和门店信息请以 GetX 正式公告为准。</p>}
           </div>
         </div>
 

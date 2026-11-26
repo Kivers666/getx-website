@@ -1,149 +1,156 @@
 "use client";
 
-import { useState } from "react";
-import LocationMegaMenu, { mobileLocationGroups } from "./LocationMegaMenu";
+import { useEffect, useRef, useState } from "react";
+import LocationMegaMenu from "./LocationMegaMenu";
+import { joinLinks, locationData, newsCategories, newsCategoryHref, primaryNav, productSections, type NavItem } from "../site-data";
 import { sitePath } from "../site-path";
 
-const productLinks = [
-  { label: "空间产品", href: sitePath("/products/spaces") },
-  { label: "设备产品", href: sitePath("/products/equipment") },
-] as const;
+type MenuKey = (typeof primaryNav)[number]["key"];
+type DropdownKey = Exclude<MenuKey, "about">;
 
-const plannedProducts = ["AI规划 KonwX", "增值服务"] as const;
-const aboutLinks = [
-  { label: "关于 GetX", href: sitePath("/about") },
-  { label: "联系 GetX", href: sitePath("/about#contact") },
-] as const;
-const partnerItems = ["GetX 合伙人", "加入 GetX"] as const;
-type MenuKey = "locations" | "products" | "about" | "partner";
+export default function SiteHeader({ current }: { current?: MenuKey }) {
+  const [active, setActive] = useState<DropdownKey | null>(null);
+  const [second, setSecond] = useState<NavItem>(productSections[0]);
+  const [third, setThird] = useState<NavItem | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileRoot, setMobileRoot] = useState<DropdownKey | null>(null);
+  const [mobileTrail, setMobileTrail] = useState<NavItem[]>([]);
+  const [mobileProvince, setMobileProvince] = useState<string | null>(null);
+  const [mobileCity, setMobileCity] = useState<string | null>(null);
+  const [mobileDistrict, setMobileDistrict] = useState<string | null>(null);
+  const desktopTrigger = useRef<HTMLButtonElement>(null);
+  const desktopPanel = useRef<HTMLDivElement>(null);
+  const mobileTrigger = useRef<HTMLButtonElement>(null);
 
-type SiteHeaderProps = {
-  current?: "locations" | "products" | "about" | "partner";
-};
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (desktopPanel.current?.contains(document.activeElement)) desktopTrigger.current?.focus();
+      if (mobileOpen) mobileTrigger.current?.focus();
+      setActive(null);
+      setMobileOpen(false);
+      setMobileRoot(null);
+      setMobileTrail([]);
+      setMobileProvince(null);
+      setMobileCity(null);
+      setMobileDistrict(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
-export default function SiteHeader({ current }: SiteHeaderProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
-  const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
+  function openDropdown(key: DropdownKey, trigger: HTMLButtonElement, focusPanel = false) {
+    desktopTrigger.current = trigger;
+    if (active !== key) {
+      setActive(key);
+      setSecond(productSections[0]);
+      setThird(null);
+    }
+    if (focusPanel) {
+      requestAnimationFrame(() => desktopPanel.current?.querySelector<HTMLElement>("button, a[href]")?.focus());
+    }
+  }
 
-  const closeMobileMenu = () => {
-    setMenuOpen(false);
-    setMobileSection(null);
-  };
+  function chooseProductSection(item: NavItem) {
+    if (second === item) return;
+    setSecond(item);
+    setThird(null);
+  }
 
-  const menuButton = (key: MenuKey, label: string) => (
-    <button
-      className={`${current === key ? "is-current" : ""} ${activeMenu === key ? "is-active" : ""}`}
-      type="button"
-      aria-expanded={activeMenu === key}
-      onMouseEnter={() => setActiveMenu(key)}
-      onFocus={() => setActiveMenu(key)}
-    >{label}</button>
-  );
+  function focusNextMenuColumn(item: HTMLButtonElement) {
+    requestAnimationFrame(() => item.parentElement?.nextElementSibling?.querySelector<HTMLElement>("button, a[href]")?.focus());
+  }
 
-  return (
-    <header
-      className={`site-header secondary-site-header ${activeMenu ? "has-mega-menu" : ""}`}
-      onMouseLeave={() => setActiveMenu(null)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActiveMenu(null);
-      }}
-    >
-      <div className="nav-shell">
-        <a className="brand" href={sitePath("/")} aria-label="得到 GetX 首页"><img src={sitePath("/getx-logo.png")} alt="得到 GetX" /></a>
+  const closeMobile = () => { setMobileOpen(false); setMobileRoot(null); setMobileTrail([]); setMobileProvince(null); setMobileCity(null); setMobileDistrict(null); };
+  const currentMobileItems = mobileRoot === "products" ? (mobileTrail.at(-1)?.children ?? productSections) : [];
 
-        <nav className="desktop-nav" aria-label="主导航">
-          {menuButton("locations", "空间位置")}
-          {menuButton("products", "产品")}
-          {menuButton("about", "关于 GetX")}
-          {menuButton("partner", "合作加入")}
-        </nav>
+  return <header className={`site-header ${active ? "has-mega-menu" : ""}`}
+    onMouseLeave={() => setActive(null)}
+    onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActive(null); }}>
+    <div className="nav-shell">
+      <a className="brand" href={sitePath("/")} aria-label="GetX 首页"><img src={sitePath("/getx-logo.png")} alt="GetX" /></a>
+      <nav className="desktop-nav" aria-label="主导航">
+        {primaryNav.map((item) => {
+          if (item.key === "about") {
+            return <a key={item.key} href={item.href} aria-current={current === "about" ? "page" : undefined}
+              className={current === "about" ? "is-current" : ""}
+              onMouseEnter={() => setActive(null)} onFocus={() => setActive(null)}>{item.label}</a>;
+          }
 
-        <div className="account-area" onMouseEnter={() => setActiveMenu(null)}>
-          <button className="login-button" type="button"><span className="login-dot" aria-hidden="true" />登录</button>
-          <button
-            className="menu-button"
-            type="button"
-            aria-label={menuOpen ? "关闭菜单" : "打开菜单"}
-            aria-expanded={menuOpen}
-            onClick={() => {
-              setMenuOpen((open) => !open);
-              if (menuOpen) setMobileSection(null);
-            }}
-          ><span /><span /></button>
-        </div>
+          const { key, label } = item;
+          return <button key={key} type="button" aria-expanded={active === key}
+            aria-controls={active === key ? "desktop-nav-panel" : undefined}
+            className={active === key || current === key ? "is-active" : ""}
+            onMouseEnter={(event) => openDropdown(key, event.currentTarget)}
+            onClick={(event) => openDropdown(key, event.currentTarget, event.detail === 0)}
+            onKeyDown={(event) => {
+              if (event.key !== "ArrowDown") return;
+              event.preventDefault();
+              openDropdown(key, event.currentTarget, true);
+            }}>{label}</button>;
+        })}
+      </nav>
+      <div className="account-area" onMouseEnter={() => setActive(null)}>
+        <button className="login-button" type="button" aria-label="登录">
+          <span className="login-dot" aria-hidden="true" /><span className="login-label">登录</span>
+        </button>
+        <button ref={mobileTrigger} className="menu-button" type="button" aria-label={mobileOpen ? "关闭菜单" : "打开菜单"} aria-expanded={mobileOpen}
+          onClick={() => mobileOpen ? closeMobile() : setMobileOpen(true)}><span /><span /></button>
       </div>
-
-      {activeMenu && <div className="page-backdrop" aria-hidden="true" />}
-      {activeMenu && (
-        <div className="mega-menu" aria-label="导航展开菜单">
-          {activeMenu === "locations" && (
-            <LocationMegaMenu allStoresHref={sitePath("/#reservation")} onNavigate={() => setActiveMenu(null)} />
-          )}
-
-          {activeMenu === "products" && (
-            <div className="mega-inner mega-simple secondary-simple-menu">
-              <section>
-                <p className="mega-label">产品</p>
-                <div className="mega-link-list">
-                  {productLinks.map((item) => <a href={item.href} key={item.href}>{item.label}<span>↗</span></a>)}
-                  {plannedProducts.map((item) => <button type="button" key={item}>{item}<small>规划中</small></button>)}
-                </div>
-              </section>
-            </div>
-          )}
-
-          {activeMenu === "about" && (
-            <div className="mega-inner mega-simple secondary-simple-menu">
-              <section>
-                <p className="mega-label">关于 GetX</p>
-                <div className="mega-link-list">
-                  {aboutLinks.map((item) => <a href={item.href} key={item.href}>{item.label}<span>↗</span></a>)}
-                </div>
-              </section>
-            </div>
-          )}
-
-          {activeMenu === "partner" && (
-            <div className="mega-inner mega-simple secondary-simple-menu">
-              <section>
-                <p className="mega-label">合作加入</p>
-                <div className="mega-link-list">
-                  {partnerItems.map((item) => <button type="button" key={item}>{item}<small>内容规划中</small></button>)}
-                </div>
-              </section>
-            </div>
-          )}
+    </div>
+    {active && <div className="page-backdrop" aria-hidden="true" />}
+    {active && <div ref={desktopPanel} id="desktop-nav-panel" className="mega-menu" aria-label="导航展开菜单">
+      {active === "products" && <div className="mega-inner v2-product-menu">
+        <div className="v2-menu-col" aria-label="产品与服务二级导航">
+          {productSections.map(item => (
+            <button type="button" key={item.label} className={second === item ? "is-selected" : ""}
+              aria-expanded={second === item}
+              onMouseEnter={() => chooseProductSection(item)} onFocus={() => chooseProductSection(item)}
+              onClick={(event) => {
+                chooseProductSection(item);
+                if (event.detail === 0) focusNextMenuColumn(event.currentTarget);
+              }}>{item.label}<span aria-hidden="true">›</span></button>
+          ))}
         </div>
-      )}
-
-      <div className={`mobile-menu secondary-mobile-menu ${menuOpen ? "is-open" : ""}`}>
-        <div className="mobile-nav-group">
-          <button className={`mobile-nav-trigger ${current === "locations" ? "is-current" : ""}`} type="button" aria-expanded={mobileSection === "locations"} onClick={() => setMobileSection((section) => section === "locations" ? null : "locations")}><span>空间位置</span><b>{mobileSection === "locations" ? "−" : "＋"}</b></button>
-          <div className={`mobile-submenu secondary-location-mobile ${mobileSection === "locations" ? "is-open" : ""}`}>
-            {mobileLocationGroups.map((group) => <div key={group.region}><p>{group.region}</p>{group.stores.map((store) => <a href={store.href} onClick={closeMobileMenu} key={store.href}>{store.name} · {store.meta}</a>)}</div>)}
-          </div>
+        <div className="v2-menu-col" aria-label={`${second.label}三级导航`}>
+          {second.children?.map(item => item.children ? (
+            <button type="button" key={item.label} className={third === item ? "is-selected" : ""}
+              aria-expanded={third === item} onMouseEnter={() => setThird(item)} onFocus={() => setThird(item)}
+              onClick={(event) => {
+                setThird(item);
+                if (event.detail === 0) focusNextMenuColumn(event.currentTarget);
+              }}>{item.label}<span aria-hidden="true">›</span></button>
+          ) : <a key={item.label} href={item.href} onMouseEnter={() => setThird(null)} onFocus={() => setThird(null)}>{item.label}</a>)}
         </div>
-
-        <div className="mobile-nav-group">
-          <button className={`mobile-nav-trigger ${current === "products" ? "is-current" : ""}`} type="button" aria-expanded={mobileSection === "products"} onClick={() => setMobileSection((section) => section === "products" ? null : "products")}><span>产品</span><b>{mobileSection === "products" ? "−" : "＋"}</b></button>
-          <div className={`mobile-submenu ${mobileSection === "products" ? "is-open" : ""}`}>
-            {productLinks.map((item) => <a href={item.href} onClick={closeMobileMenu} key={item.href}>{item.label}</a>)}
-            {plannedProducts.map((item) => <p key={item}>{item} · 规划中</p>)}
-          </div>
-        </div>
-
-        <div className="mobile-nav-group">
-          <button className={`mobile-nav-trigger ${current === "about" ? "is-current" : ""}`} type="button" aria-expanded={mobileSection === "about"} onClick={() => setMobileSection((section) => section === "about" ? null : "about")}><span>关于 GetX</span><b>{mobileSection === "about" ? "−" : "＋"}</b></button>
-          <div className={`mobile-submenu ${mobileSection === "about" ? "is-open" : ""}`}>{aboutLinks.map((item) => <a href={item.href} onClick={closeMobileMenu} key={item.href}>{item.label}</a>)}</div>
-        </div>
-
-        <div className="mobile-nav-group">
-          <button className={`mobile-nav-trigger ${current === "partner" ? "is-current" : ""}`} type="button" aria-expanded={mobileSection === "partner"} onClick={() => setMobileSection((section) => section === "partner" ? null : "partner")}><span>合作加入</span><b>{mobileSection === "partner" ? "−" : "＋"}</b></button>
-          <div className={`mobile-submenu ${mobileSection === "partner" ? "is-open" : ""}`}>{partnerItems.map((item) => <p key={item}>{item} · 内容规划中</p>)}</div>
-        </div>
-        <button className="mobile-login" type="button">登录 / 注册</button>
-      </div>
-    </header>
-  );
+        {third?.children && <div className="v2-menu-col" aria-label={`${third.label}四级导航`}>{third.children.map(item => <a key={item.label} href={item.href}>{item.label}</a>)}</div>}
+      </div>}
+      {active === "locations" && <LocationMegaMenu allStoresHref={sitePath("/#locations")} onNavigate={() => setActive(null)} />}
+      {active === "news" && <div className="mega-inner v2-link-menu">{newsCategories.map(item => <a href={newsCategoryHref(item.key)} key={item.key}>{item.label}</a>)}</div>}
+      {active === "join" && <div className="mega-inner v2-link-menu">{joinLinks.map(item => <a href={item.href} key={item.label}>{item.label}</a>)}</div>}
+    </div>}
+    <div className={`mobile-menu v2-mobile-menu ${mobileOpen ? "is-open" : ""}`} inert={!mobileOpen}>
+      {mobileRoot && <button className="v2-mobile-back" type="button" onClick={() => {
+        if (mobileRoot === "locations" && mobileDistrict) setMobileDistrict(null);
+        else if (mobileRoot === "locations" && mobileCity) setMobileCity(null);
+        else if (mobileRoot === "locations" && mobileProvince) setMobileProvince(null);
+        else if (mobileTrail.length) setMobileTrail(mobileTrail.slice(0, -1));
+        else setMobileRoot(null);
+      }}>‹ 返回</button>}
+      {!mobileRoot && primaryNav.map(item => {
+        if (item.key === "about") {
+          return <a className="mobile-direct-link" href={item.href} key={item.key} onClick={closeMobile}
+            aria-current={current === "about" ? "page" : undefined}>{item.label}</a>;
+        }
+        const { key, label } = item;
+        return <button className="mobile-nav-trigger" type="button" key={key} onClick={() => setMobileRoot(key)}>{label}<b aria-hidden="true">›</b></button>;
+      })}
+      {mobileRoot === "products" && currentMobileItems.map(item => item.children ? <button className="mobile-nav-trigger" type="button" key={item.label} onClick={() => setMobileTrail([...mobileTrail, item])}>{item.label}<b>›</b></button> : <a className="v2-mobile-link" href={item.href} key={item.label} onClick={closeMobile}>{item.label}</a>)}
+      {mobileRoot === "locations" && !mobileProvince && Object.keys(locationData).map(province => <button className="mobile-nav-trigger" type="button" key={province} onClick={() => setMobileProvince(province)}>{province}<b>›</b></button>)}
+      {mobileRoot === "locations" && mobileProvince && !mobileCity && Object.keys(locationData[mobileProvince].cities).map(city => <button className="mobile-nav-trigger" type="button" key={city} onClick={() => setMobileCity(city)}>{city}<b>›</b></button>)}
+      {mobileRoot === "locations" && mobileProvince && mobileCity && !mobileDistrict && locationData[mobileProvince].cities[mobileCity].districts.map(district => <button className="mobile-nav-trigger" type="button" key={district.name} onClick={() => setMobileDistrict(district.name)}>{district.name}<b>›</b></button>)}
+      {mobileRoot === "locations" && mobileProvince && mobileCity && mobileDistrict && locationData[mobileProvince].cities[mobileCity].districts.find(district => district.name === mobileDistrict)?.stores.map(store => <a className="v2-mobile-link" href={sitePath(`/stores/${store.slug}`)} onClick={closeMobile} key={store.slug}>{store.name}</a>)}
+      {mobileRoot === "news" && newsCategories.map(item => <a className="v2-mobile-link" href={newsCategoryHref(item.key)} key={item.key} onClick={closeMobile}>{item.label}</a>)}
+      {mobileRoot === "join" && joinLinks.map(item => <a className="v2-mobile-link" href={item.href} key={item.label} onClick={closeMobile}>{item.label}</a>)}
+    </div>
+  </header>;
 }
