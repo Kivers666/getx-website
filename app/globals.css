@@ -6293,7 +6293,7 @@ footer {
   letter-spacing: -.035em;
 }
 .v2-menu-col > button:is(:hover, :focus-visible, .is-selected),
-.v2-menu-col > a:is(:hover, :focus-visible),
+.v2-menu-col > a:is(:hover, :focus-visible, .is-selected),
 .v2-link-menu > a:is(:hover, :focus-visible) {
   text-decoration: underline;
   text-decoration-thickness: 1px;

@@ -11,7 +11,7 @@ type DropdownKey = Exclude<MenuKey, "about">;
 export default function SiteHeader({ current }: { current?: MenuKey }) {
   const [active, setActive] = useState<DropdownKey | null>(null);
   const [second, setSecond] = useState<NavItem>(productSections[0]);
-  const [third, setThird] = useState<NavItem | null>(null);
+  const [selectedThird, setSelectedThird] = useState<NavItem | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileRoot, setMobileRoot] = useState<DropdownKey | null>(null);
   const [mobileTrail, setMobileTrail] = useState<NavItem[]>([]);
@@ -21,6 +21,7 @@ export default function SiteHeader({ current }: { current?: MenuKey }) {
   const desktopTrigger = useRef<HTMLButtonElement>(null);
   const desktopPanel = useRef<HTMLDivElement>(null);
   const mobileTrigger = useRef<HTMLButtonElement>(null);
+  const third = selectedThird ?? second.children?.[0];
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -44,7 +45,7 @@ export default function SiteHeader({ current }: { current?: MenuKey }) {
     if (active !== key) {
       setActive(key);
       setSecond(productSections[0]);
-      setThird(null);
+      setSelectedThird(null);
     }
     if (focusPanel) {
       requestAnimationFrame(() => desktopPanel.current?.querySelector<HTMLElement>("button, a[href]")?.focus());
@@ -54,7 +55,7 @@ export default function SiteHeader({ current }: { current?: MenuKey }) {
   function chooseProductSection(item: NavItem) {
     if (second === item) return;
     setSecond(item);
-    setThird(null);
+    setSelectedThird(null);
   }
 
   function focusNextMenuColumn(item: HTMLButtonElement) {
@@ -113,16 +114,17 @@ export default function SiteHeader({ current }: { current?: MenuKey }) {
           ))}
         </div>
         <div className="v2-menu-col" aria-label={`${second.label}三级导航`}>
-          {second.children?.map(item => item.children ? (
+          {second.children?.map(item => item.children?.length ? (
             <button type="button" key={item.label} className={third === item ? "is-selected" : ""}
-              aria-expanded={third === item} onMouseEnter={() => setThird(item)} onFocus={() => setThird(item)}
+              aria-expanded={third === item} onMouseEnter={() => setSelectedThird(item)} onFocus={() => setSelectedThird(item)}
               onClick={(event) => {
-                setThird(item);
+                setSelectedThird(item);
                 if (event.detail === 0) focusNextMenuColumn(event.currentTarget);
               }}>{item.label}<span aria-hidden="true">›</span></button>
-          ) : <a key={item.label} href={item.href} onMouseEnter={() => setThird(null)} onFocus={() => setThird(null)}>{item.label}</a>)}
+          ) : <a key={item.label} href={item.href} className={third === item ? "is-selected" : ""}
+            onMouseEnter={() => setSelectedThird(item)} onFocus={() => setSelectedThird(item)}>{item.label}</a>)}
         </div>
-        {third?.children && <div className="v2-menu-col" aria-label={`${third.label}四级导航`}>{third.children.map(item => <a key={item.label} href={item.href}>{item.label}</a>)}</div>}
+        {third?.children?.length ? <div className="v2-menu-col" aria-label={`${third.label}四级导航`}>{third.children.map(item => <a key={item.label} href={item.href}>{item.label}</a>)}</div> : null}
       </div>}
       {active === "locations" && <LocationMegaMenu allStoresHref={sitePath("/#locations")} onNavigate={() => setActive(null)} />}
       {active === "news" && <div className="mega-inner v2-link-menu">{newsCategories.map(item => <a href={newsCategoryHref(item.key)} key={item.key}>{item.label}</a>)}</div>}
