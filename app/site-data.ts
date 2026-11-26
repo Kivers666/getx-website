@@ -27,6 +27,11 @@ export function newsCategoryHref(key: (typeof newsCategories)[number]["key"]) {
   return sitePath(key === "all" ? "/news" : `/news/category/${key}`);
 }
 
+export const spaceSeriesNames = {
+  standard: "GetX 标准空间",
+  super: "GetX super 空间",
+} as const;
+
 export const productSections: ProductSection[] = [
   { label: "产品说明", href: sitePath("/explore/product-overview"), children: [
     productSlide("空间设计", "/products/spaces", "/product-focus-space.png", "从自然采光到座位分区，了解 GetX 的空间设计。", [leaf("美学设计", "aesthetic-design"), leaf("空间布局", "space-layout")]),
@@ -36,8 +41,8 @@ export const productSections: ProductSection[] = [
     productSlide("服务与活动", "/explore/services", "/product-public-space-v3.png", "从到店体验到日常空间管理，了解 GetX 的服务与活动。", [leaf("用户服务", "user-service"), leaf("环境与设施管理", "facility-management"), leaf("GetX 活动", "getx-events")]),
   ] },
   { label: "空间系列", href: sitePath("/products/spaces"), children: [
-    productSlide("GetX", "/products/spaces#getx", "/getx-space-focus.jpg", "面向日常学习、阅读与深度工作的共享空间。"),
-    productSlide("GetX Super", "/products/spaces#super", "/product-private-room-v4.png", "在共享空间之外，提供独立单间的空间系列。"),
+    productSlide(spaceSeriesNames.standard, "/products/spaces#getx", "/getx-space-focus.jpg", "共享座位，适合日常学习、阅读与深度工作。"),
+    productSlide(spaceSeriesNames.super, "/products/spaces#super", "/product-private-room-v4.png", "在共享座位之外增设独立单间，适合需要更多私密性的场景。"),
   ] },
   { label: "GetX 会员", href: sitePath("/explore/membership"), children: [
     productSlide("会员制度", "/explore/membership-system", "/product-membership-cover.jpg", "了解 GetX 会员制度。"),

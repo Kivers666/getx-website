@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import { spaceSeriesNames } from "../site-data";
 import { sitePath } from "../site-path";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function AboutPage() {
         <div className="v2-about-columns">
           <div className="v2-about-intro">
             <p>2025 年，GetX 诞生于中国山东。我们从共享自习空间做起，为备考、阅读和深度工作提供一处安静、舒适的地方。</p>
-            <p>从座位布局、桌椅到灯光，我们围绕长时间学习的需要来设计空间。GetX 系列适合日常学习与工作，GetX Super 在共享空间之外还提供独立单间。</p>
+            <p>从座位布局、桌椅到灯光，我们围绕长时间学习的需要来设计空间。{spaceSeriesNames.standard}适合日常学习与工作，{spaceSeriesNames.super}在共享空间之外还提供独立单间。</p>
             <p>愿每位用户在 GetX 有所得、有所获，最终成长为理想中的自己。</p>
           </div>
           <aside className="v2-about-company" aria-label="公司与创始人">

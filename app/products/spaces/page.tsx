@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
+import { spaceSeriesNames } from "../../site-data";
 import { sitePath } from "../../site-path";
 
 export const metadata: Metadata = {
   title: "空间产品｜得到 GetX",
-  description: "了解 GetX 与 GetX Super 两个已命名空间系列。",
+  description: `了解 ${spaceSeriesNames.standard} 与 ${spaceSeriesNames.super} 的座位类型与空间配置。`,
 };
 
 const productLines = [
   {
     key: "getx",
     index: "01",
-    name: "GetX",
+    name: spaceSeriesNames.standard,
     label: "GETX",
     positioning: "稳定、清晰、可复制的自习空间基础模型",
     description: "以高效座位规划为核心，覆盖日常学习、备考与深度工作的主要使用场景，作为 GetX 门店产品的标准基线。",
@@ -28,7 +29,7 @@ const productLines = [
   {
     key: "super",
     index: "02",
-    name: "GetX Super",
+    name: spaceSeriesNames.super,
     label: "SUPER",
     positioning: "在标准店完整配置之上，增加独立单间场景",
     description: "保留标准店的全部座位体系与基础设施，并为需要长时间独立学习、线上沟通或更高私密度的用户增加单间产品。",
@@ -53,7 +54,7 @@ export default function SpaceProductsPage() {
         <h1>空间系列，<br />对应不同的<span>使用需求</span></h1>
         <div className="product-hero-note">
           <b>GetX 空间产品</b>
-          <p>了解 GetX 与 GetX Super。具体空间配置以正式产品资料为准。</p>
+          <p>了解 {spaceSeriesNames.standard} 与 {spaceSeriesNames.super}。具体空间配置以正式产品资料为准。</p>
         </div>
       </section>
 
@@ -68,7 +69,7 @@ export default function SpaceProductsPage() {
 
             <div className="product-model-main">
               <div className="product-model-image">
-                <img src={product.image} alt={`${product.name}空间示意`} />
+                <img src={product.image} alt={`${product.name}配置示意`} />
                 <span>{product.name} · 空间配置示意</span>
               </div>
               <div className="product-model-summary">

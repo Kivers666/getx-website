@@ -14,7 +14,7 @@ test("homepage keeps hero and shows the five requested sections in order", async
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
-  for (const asset of ["home-hero-1.jpg", "home-hero-2.jpg", "home-hero-3.jpg"]) assert.match(html, new RegExp(asset));
+  for (const asset of ["home-immersive-1.jpg", "home-immersive-2.jpg", "home-immersive-3.jpg"]) assert.match(html, new RegExp(asset));
   for (const copy of ["学习与工作，本可以更舒适", "极佳的环境，让专注自然发生", "关于体验，我们从不妥协"]) assert.match(html, new RegExp(copy));
   const order = ["class=\"hero\"", "class=\"v2-brand-intro\"", "class=\"v2-presence\"", "class=\"v2-products\"", "class=\"v2-news\"", "id=\"site-footer\""];
   for (let index = 1; index < order.length; index++) assert.ok(html.indexOf(order[index - 1]) < html.indexOf(order[index]));
