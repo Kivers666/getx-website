@@ -26,9 +26,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: StorePageProps): Promise<Metadata> {
   const { slug } = await params;
   const store = storeProfiles[slug as StoreSlug];
-  if (!store) return { title: "门店｜得到 GetX" };
+  if (!store) return { title: "门店｜GetX" };
   return {
-    title: `${store.name}｜得到 GetX 自习室`,
+    title: `${store.name}｜GetX 自习室`,
     description: `了解${store.name}的自习座位、空间设备并体验座位预约原型。`,
   };
 }

@@ -43,7 +43,7 @@ export default function Home() {
         className="hero"
         id="top"
         aria-roledescription="轮播图"
-        aria-label="得到 GetX 重点内容"
+        aria-label="GetX 重点内容"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}

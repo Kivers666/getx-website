@@ -1,4 +1,5 @@
 import { sitePath } from "../site-path";
+import GetXWordmark from "./GetXWordmark";
 
 const socialPlatforms = [
   { name: "Twitter", mark: "X" },
@@ -52,8 +53,8 @@ export default function SiteFooter() {
     <footer id="site-footer">
       <div className="footer-shell">
         <div className="footer-brand">
-          <a className="footer-logo" href={sitePath("/")} aria-label="返回得到 GetX 首页">
-            <img src={sitePath("/getx-logo.png")} alt="得到 GetX" />
+          <a className="footer-logo" href={sitePath("/")} aria-label="返回 GetX 首页">
+            <GetXWordmark />
           </a>
 
           <button className="language-pill" type="button" aria-label="当前语言：简体中文（中国大陆）">
@@ -73,7 +74,7 @@ export default function SiteFooter() {
           </nav>
 
           <div className="footer-legal">
-            <span>© 2026 得到 GetX</span>
+            <span>© 2026 GetX</span>
             <a href="#site-footer">服务条款</a>
             <a href="#site-footer">隐私政策</a>
           </div>

@@ -5,8 +5,8 @@ import SiteHeader from "../../components/SiteHeader";
 import { sitePath } from "../../site-path";
 
 export const metadata: Metadata = {
-  title: "设备产品｜得到 GetX",
-  description: "了解得到 GetX 的灯具、桌子、椅子、全屋空气净化器与基础设施产品规划。",
+  title: "设备产品｜GetX",
+  description: "了解 GetX 的灯具、桌子、椅子、全屋空气净化器与基础设施产品规划。",
 };
 
 const equipmentProducts = [

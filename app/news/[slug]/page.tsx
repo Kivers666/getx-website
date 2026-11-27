@@ -15,13 +15,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: NewsDetailProps): Promise<Metadata> {
   const { slug } = await params;
   const item = newsItems.find((news) => news.slug === slug);
-  if (!item) return { title: "资讯｜得到 GetX" };
+  if (!item) return { title: "资讯｜GetX" };
 
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const image = new URL(item.image, `${protocol}://${host}`).toString();
-  const title = `${item.sample ? "示例｜" : ""}${item.title}｜得到 GetX`;
+  const title = `${item.sample ? "示例｜" : ""}${item.title}｜GetX`;
 
   return {
     title,

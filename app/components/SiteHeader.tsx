@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import GetXWordmark from "./GetXWordmark";
 import LocationMegaMenu from "./LocationMegaMenu";
 import { joinLinks, locationData, newsCategories, newsCategoryHref, primaryNav, productSections, type NavItem } from "../site-data";
 import { sitePath } from "../site-path";
@@ -28,7 +29,7 @@ export default function SiteHeader({ current, immersive = false }: { current?: M
   const overHero = immersive && heroBehindHeader;
   const menuOpen = active !== null || mobileOpen;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!immersive) return;
 
     const hero = document.getElementById("top");
@@ -36,14 +37,16 @@ export default function SiteHeader({ current, immersive = false }: { current?: M
     if (!hero || !header) return;
 
     const update = () => {
-      setHeroBehindHeader(hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom + 1);
+      setHeroBehindHeader(hero.getBoundingClientRect().bottom >= header.getBoundingClientRect().bottom);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    window.addEventListener("pageshow", update);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      window.removeEventListener("pageshow", update);
     };
   }, [immersive]);
 
@@ -93,14 +96,8 @@ export default function SiteHeader({ current, immersive = false }: { current?: M
     className={`site-header${menuOpen ? " has-menu-surface" : ""}${immersive ? " site-header-immersive" : ""}${overHero ? " is-over-hero" : ""}`}
     onMouseLeave={() => setActive(null)}
     onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setActive(null); }}>
-    <svg className="site-header-logo-filter" width="0" height="0" aria-hidden="true">
-      <filter id="getx-immersive-logo" colorInterpolationFilters="sRGB">
-        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.2296 -.7724 -.078 0 1.03" />
-        <feComposite in2="SourceGraphic" operator="in" />
-      </filter>
-    </svg>
     <div className="nav-shell">
-      <a className="brand" href={sitePath("/")} aria-label="GetX 首页"><img src={sitePath("/getx-logo.png")} alt="GetX" /></a>
+      <a className="brand" href={sitePath("/")} aria-label="GetX 首页"><GetXWordmark /></a>
       <nav className="desktop-nav" aria-label="主导航">
         {primaryNav.map((item) => {
           if (item.key === "about") {

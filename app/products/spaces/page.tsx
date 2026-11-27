@@ -5,7 +5,7 @@ import { spaceSeriesNames } from "../../site-data";
 import { sitePath } from "../../site-path";
 
 export const metadata: Metadata = {
-  title: "空间产品｜得到 GetX",
+  title: "空间产品｜GetX",
   description: `了解 ${spaceSeriesNames.standard} 与 ${spaceSeriesNames.super} 的座位类型与空间配置。`,
 };
 

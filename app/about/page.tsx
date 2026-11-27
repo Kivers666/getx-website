@@ -5,7 +5,7 @@ import { spaceSeriesNames } from "../site-data";
 import { sitePath } from "../site-path";
 
 export const metadata: Metadata = {
-  title: "关于 GetX｜得到 GetX 自习室",
+  title: "关于 GetX｜GetX 自习室",
   description: "了解 GetX 的品牌起点、共享自习空间，以及创始人 Kivers。",
 };
 
